@@ -1,3 +1,34 @@
+# ⚠️ ARCHIVED — this repo's surviving pieces live in HealthClaw Guardrails
+
+**Archived 2026-07-19.** SmartHealthConnect was the patient-facing surface of
+the HealthClaw platform. Its good parts were salvaged into the engine repo and
+this repo is now read-only history:
+
+- **The 6 patient skills** (`skills/*/SKILL.md`) live on as **CareAgents
+  advisor definitions** — engine-backed by construction, so every clinical
+  claim routes through the guardrails
+  ([HealthClawGuardrails#175](https://github.com/aks129/HealthClawGuardrails/issues/175)).
+- **The care-gaps MCP-App view** was rebuilt on the engine's own `$care-gaps`
+  operation at `/r6/fhir/mcp-apps/care-gaps/`
+  ([HealthClawGuardrails#176](https://github.com/aks129/HealthClawGuardrails/issues/176)
+  has the full 7-view decision table).
+- **The engine/surface contract** (`.health-context.yaml`) survives as the
+  pattern — with [CareAgents](https://github.com/aks129/HealthClawGuardrails/tree/main/careagents)
+  as the consumer surface.
+
+**Why archived** (recorded honestly in
+[#12](https://github.com/aks129/SmartHealthConnect/issues/12)): ~39 of the ~40
+MCP tools here bypassed the HealthClaw engine, contradicting the one claim the
+platform is built on — guardrails live server-side, in one place. The ideas
+were right; maintaining two data planes with one maintainer was not.
+
+The Claude-plugin skills installed from this repo
+(`smarthealthconnect@healthclaw-marketplace`) remain installable — archived
+repos stay clonable — but are frozen at v1.2.0. New capability lands in
+CareAgents.
+
+---
+
 # SmartHealthConnect (Liara AI Health)
 
 The patient-facing surface of the HealthClaw platform.
